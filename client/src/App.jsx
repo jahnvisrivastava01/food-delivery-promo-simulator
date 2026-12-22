@@ -75,28 +75,25 @@ export default function App({ onLogout }) {
   return (
     <div className="min-h-screen w-full flex flex-col bg-stone-50 text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200">
       {/* Top Studio Header */}
-      <header className="w-full border-b border-stone-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur sticky top-0 z-10">
-        <div className="w-full px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-4">
+      <header className="w-full border-b border-stone-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur lg:sticky lg:top-0 z-10">
+        <div className="w-full px-6 lg:px-10 py-5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
             <div className="p-3 bg-orange-600 rounded-xl shadow-sm">
               <Flame className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight">
+              <h1 className="text-xl font-extrabold tracking-tight whitespace-nowrap">
                 CraveOptima <span className="text-orange-600 dark:text-orange-500">Promo & Checkout Studio</span>
               </h1>
-              <p className="text-sm text-stone-600 dark:text-zinc-400">
-                Powered by Kaggle Food Delivery Order History Data • Zomato / Swiggy Unit Economics
-              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
             {['All', 'Discount Hunter', 'Late-Night Craver', 'Loyal Subscriber', 'Office Lunch Regular'].map((seg) => (
               <button
                 key={seg}
                 onClick={() => setSelectedSegment(seg)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
+                className={`px-3 py-1.5 rounded-full text-xs whitespace-nowrap font-semibold transition ${
                   selectedSegment === seg
                     ? 'bg-orange-600 text-white shadow-sm'
                     : 'bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700'
@@ -115,7 +112,7 @@ export default function App({ onLogout }) {
             </button>
             <button
               onClick={onLogout}
-              className="px-4 py-2 rounded-xl text-sm font-semibold border border-stone-300 dark:border-zinc-700 hover:border-orange-500 hover:text-orange-600 transition"
+              className="px-3 py-2 rounded-xl text-xs whitespace-nowrap font-semibold border border-stone-300 dark:border-zinc-700 hover:border-orange-500 hover:text-orange-600 transition"
             >
               Log out
             </button>
