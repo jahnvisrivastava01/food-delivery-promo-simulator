@@ -4,6 +4,7 @@
 
 A web app that tests which food delivery coupons bring orders while still making a profit.
 
+**Live App:** https://food-delivery-promo-simulator.onrender.com/  
 **Tech:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Firebase Authentication
 
 ## Features
