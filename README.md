@@ -1,28 +1,33 @@
-# CraveOptima • Food Delivery Promo & Cart-Abandonment Engine
+# CraveOptima: Food Delivery Promo Simulator
 
-Built on Kaggle's **Food Delivery Order History Data** schema (`Order ID`, `City`, `Subzone`, `Items in order`, `Subtotal`, `Packaging charges`, `Discount`, `Total`, `Order status`, `KPT duration (minutes)`, `Order Placed At`).
+**Made by Jahnvi Srivastava**
 
-## What's New in v2
-- **Kaggle Order History Schema Support:** Pre-loaded with `data/order_history_kaggle_sample.csv` matching the exact Kaggle column headers. The full 21k-row `order_history_kaggle_data.csv` is now used by default.
-- **Larger, Crisp Typography:** Upgraded base text scaling (`16px` root, `text-sm`/`text-base`/`text-lg` hierarchy) and added a concise **"What this studio solves"** context banner.
-- **Full-Width Layout & Theme Toggle:** Edge-to-edge layout (`w-full min-h-screen`) with persistent Dark/Light mode switching.
+A web app that tests which food delivery coupons bring orders while still making a profit.
 
-## Run it
-1. Start MongoDB, then copy `.env.example` to `.env`.
-2. `npm install && npm run seed` (replaces existing cart sessions)
-3. `npm start`
-4. In a second terminal: `cd client && npm install && npm run dev`, then open http://localhost:5173
+**Tech:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Firebase Authentication
 
 ## Features
-- Coupon simulator with editable commission, rider cost and delivery fee
-- Paginated, searchable order list
-- Charts: orders by hour, discount by area, top items
+- Coupon simulator (flat off, percentage off, free delivery)
+- Editable commission, rider cost and delivery fee
+- Paginated order list with search by order ID
+- Charts for orders by hour, discount by area and top items
+- Email/password and Google login
+- Dark and light themes
 
-- Sign up and log in; data routes need a valid Firebase token
+## Dataset
+Uses Kaggle's Food Delivery Order History Data (about 21,000 orders). The full file is not included in this repo. Download it and save it as `data/order_history_kaggle_data.csv`. Without it, a small sample file is used.
+
+## Run it
+1. Install Node.js and MongoDB, and start MongoDB.
+2. Create a Firebase project, enable Email/Password and Google sign-in, and put your web config in `client/src/firebaseConfig.js`.
+3. Copy `.env.example` to `.env`.
+4. Run `npm install`, `npm run seed` (replaces existing orders), then `npm start`.
+5. In a second terminal, run `cd client`, `npm install`, then `npm run dev`.
+6. Open http://localhost:5173
 
 ## Limitations
-- The data holds placed orders only, so it cannot show where shoppers leave before ordering.
+- The data has placed orders only, so it cannot show cart abandonment before ordering.
 - The simulator uses fixed rules and assumed costs, not a trained model.
 - Customer segments are rules defined in `seed.js`.
-- Cost inputs affect the simulator only; historical margins use the seeded assumptions.
-- Login is Firebase email and password: no password reset screen, and every account has the same access.
+- Cost inputs affect the simulator only, not historical margins.
+- There is no password reset, and every account has the same access.
