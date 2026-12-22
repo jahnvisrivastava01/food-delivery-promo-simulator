@@ -15,7 +15,7 @@ A web app that tests which food delivery coupons bring orders while still making
 - Dark and light themes
 
 ## Dataset
-Uses Kaggle's Food Delivery Order History Data (about 21,000 orders). The full file is not included in this repo. Download it and save it as `data/order_history_kaggle_data.csv`. Without it, a small sample file is used.
+Uses Kaggle's Food Delivery Order History Data (about 21,000 orders). The full file is not included in this repo. Download it and save it as `data/order_history_kaggle_data.csv` before running `npm run seed`.
 
 ## Run it
 1. Install Node.js and MongoDB, and start MongoDB.
