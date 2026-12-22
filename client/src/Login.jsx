@@ -52,22 +52,29 @@ export default function Login() {
   const input = 'mt-1.5 w-full border-0 border-b-2 border-stone-300 dark:border-zinc-700 bg-transparent py-2 text-base outline-none focus:border-orange-500 transition';
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-white text-stone-900 dark:bg-zinc-950 dark:text-zinc-100">
-      <aside className="hidden lg:flex flex-col justify-between bg-orange-600 text-white p-12">
-        <p className="flex items-center gap-2 text-xl font-extrabold"><Flame className="w-7 h-7" /> CraveOptima</p>
-        <div className="ticket self-center w-full max-w-sm bg-white text-stone-900 rounded-2xl">
-          <div className="p-7">
-            <p className="text-5xl font-extrabold text-orange-600">₹75 OFF</p>
-            <p className="mt-2 font-semibold">on orders above ₹249</p>
+    <div className="min-h-screen flex flex-col lg:grid lg:grid-cols-2 bg-white text-stone-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <aside className="flex flex-col justify-between gap-6 bg-orange-600 text-white p-6 sm:p-10 lg:p-12">
+        <p className="flex items-center gap-2 text-lg lg:text-xl font-extrabold">
+          <Flame className="w-6 h-6 lg:w-7 lg:h-7" /> CraveOptima
+        </p>
+
+        <div className="ticket self-center w-full max-w-xs lg:max-w-sm bg-white text-stone-900 rounded-2xl shadow-lg">
+          <div className="p-5 lg:p-7">
+            <p className="text-3xl lg:text-5xl font-extrabold text-orange-600">₹75 OFF</p>
+            <p className="mt-1 lg:mt-2 text-sm lg:text-base font-semibold">on orders above ₹249</p>
           </div>
-          <p className="border-t-2 border-dashed border-stone-300 p-7 text-sm">Does this coupon earn money or lose it? Log in and test it.</p>
+          <p className="border-t-2 border-dashed border-stone-300 px-5 py-4 lg:p-7 text-xs lg:text-sm">
+            Does this coupon earn money or lose it? Log in and test it.
+          </p>
         </div>
-        <p className="text-2xl font-bold max-w-sm">Find the discount that brings orders and keeps a profit.</p>
+
+        <p className="text-base sm:text-lg lg:text-2xl font-bold max-w-sm">
+          Find the discount that brings orders and keeps a profit.
+        </p>
       </aside>
 
-      <main className="flex items-center justify-center p-6">
+      <main className="flex-1 flex items-center justify-center p-6 sm:p-10">
         <form key={signUp ? 'up' : 'in'} onSubmit={submit} className="rise w-full max-w-sm space-y-6">
-          <p className="lg:hidden flex items-center gap-2 font-extrabold text-orange-600"><Flame className="w-6 h-6" /> CraveOptima</p>
           <h1 className="text-3xl font-extrabold">{signUp ? 'Create your account' : 'Log in'}</h1>
           {fields.map((f) => (
             <label key={f} className="block text-sm font-semibold capitalize">
