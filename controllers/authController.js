@@ -20,7 +20,7 @@ exports.registerUser = async (req, res) => {
 exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: String(email).toLowerCase() });
     if (user && (await user.matchPassword(password))) {
       return res.json({ _id: user._id, name: user.name, email: user.email, token: generateToken(user._id) });
     }

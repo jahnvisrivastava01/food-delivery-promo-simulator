@@ -3,7 +3,6 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 
-const authRoutes = require('./routes/authRoutes');
 const promoRoutes = require('./routes/promoRoutes');
 
 const app = express();
@@ -16,8 +15,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', service: 'CraveOptima Food Delivery Promo & Cart-Abandonment Engine' });
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/promo', promoRoutes);
+app.use('/api/promo', require('./middleware/auth'), promoRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

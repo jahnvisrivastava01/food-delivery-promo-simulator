@@ -14,8 +14,9 @@ import {
   Info,
 } from 'lucide-react';
 import Orders from './Orders';
+import Charts from './Charts';
 
-export default function App() {
+export default function App({ onLogout }) {
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('craveoptima_theme');
     return saved ? saved === 'dark' : true;
@@ -29,6 +30,7 @@ export default function App() {
   const [discountValueINR, setDiscountValueINR] = useState(75);
   const [minOrderValueINR, setMinOrderValueINR] = useState(249);
   const [maxDiscountCapINR, setMaxDiscountCapINR] = useState(100);
+  const [costs, setCosts] = useState({ commissionPct: 24, riderCostINR: 32, deliveryFeeINR: 40 });
   const [simResult, setSimResult] = useState(null);
 
   useEffect(() => {
@@ -57,10 +59,11 @@ export default function App() {
         discountValueINR,
         minOrderValueINR,
         maxDiscountCapINR,
+        ...costs,
       })
       .then((res) => setSimResult(res.data))
       .catch((err) => console.error('Simulation error:', err));
-  }, [selectedSegment, promoType, discountValueINR, minOrderValueINR, maxDiscountCapINR]);
+  }, [selectedSegment, promoType, discountValueINR, minOrderValueINR, maxDiscountCapINR, costs]);
 
   const applyPreset = (type, disc, mov, cap = 100) => {
     setPromoType(type);
@@ -110,6 +113,12 @@ export default function App() {
             >
               {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-orange-600" />}
             </button>
+            <button
+              onClick={onLogout}
+              className="px-4 py-2 rounded-xl text-sm font-semibold border border-stone-300 dark:border-zinc-700 hover:border-orange-500 hover:text-orange-600 transition"
+            >
+              Log out
+            </button>
           </div>
         </div>
       </header>
@@ -127,7 +136,7 @@ export default function App() {
       </div>
 
       <div className="px-6 lg:px-10 pt-4 flex gap-2">
-        {[['simulator', 'Try a coupon'], ['orders', 'Browse orders']].map(([id, label]) => (
+        {[['simulator', 'Try a coupon'], ['orders', 'Browse orders'], ['charts', 'Charts']].map(([id, label]) => (
           <button key={id} onClick={() => setView(id)}
             className={`px-4 py-2 rounded-lg text-sm font-semibold ${view === id ? 'bg-orange-600 text-white' : 'bg-stone-200 dark:bg-zinc-800'}`}>
             {label}
@@ -135,7 +144,7 @@ export default function App() {
         ))}
       </div>
 
-      {view === 'orders' ? <Orders segment={selectedSegment} /> : (
+      {view === 'orders' ? <Orders segment={selectedSegment} /> : view === 'charts' ? <Charts segment={selectedSegment} /> : (
       <main className="flex-1 w-full px-6 lg:px-10 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* LEFT COLUMN (4 cols): Live Checkout Funnel & Abandonment Drivers */}
         <section className="lg:col-span-4 flex flex-col gap-6">
@@ -284,6 +293,17 @@ export default function App() {
                   className="w-full h-2 accent-orange-600 cursor-pointer"
                 />
               </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-3 gap-3">
+              {[['commissionPct', 'Commission %'], ['riderCostINR', 'Rider cost ₹'], ['deliveryFeeINR', 'Delivery fee ₹']].map(([key, label]) => (
+                <label key={key} className="text-sm font-semibold">
+                  {label}
+                  <input type="number" min="0" value={costs[key]}
+                    onChange={(e) => setCosts({ ...costs, [key]: Math.max(0, Number(e.target.value)) })}
+                    className="mt-1 w-full rounded-lg px-3 py-2 bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700" />
+                </label>
+              ))}
             </div>
 
             {/* Live Simulated Outcome Card */}

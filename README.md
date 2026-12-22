@@ -12,3 +12,17 @@ Built on Kaggle's **Food Delivery Order History Data** schema (`Order ID`, `City
 2. `npm install && npm run seed` (replaces existing cart sessions)
 3. `npm start`
 4. In a second terminal: `cd client && npm install && npm run dev`, then open http://localhost:5173
+
+## Features
+- Coupon simulator with editable commission, rider cost and delivery fee
+- Paginated, searchable order list
+- Charts: orders by hour, discount by area, top items
+
+- Sign up and log in; data routes need a valid Firebase token
+
+## Limitations
+- The data holds placed orders only, so it cannot show where shoppers leave before ordering.
+- The simulator uses fixed rules and assumed costs, not a trained model.
+- Customer segments are rules defined in `seed.js`.
+- Cost inputs affect the simulator only; historical margins use the seeded assumptions.
+- Login is Firebase email and password: no password reset screen, and every account has the same access.

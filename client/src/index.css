@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 html,
@@ -14,3 +14,15 @@ body,
   width: 100%;
   min-height: 100vh;
 }
+
+html {
+  font-size: 18px;
+}
+
+.ticket { transform: rotate(-4deg); animation: float 4s ease-in-out infinite alternate; }
+@keyframes float { to { transform: rotate(-1deg) translateY(-12px); } }
+.rise { animation: rise 0.45s ease-out both; }
+.shake { animation: shake 0.35s ease-in-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .ticket, .rise, .shake { animation: none; } }

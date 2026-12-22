@@ -136,6 +136,9 @@ exports.simulatePromoPolicy = async (req, res) => {
       discountValueINR = 75,
       minOrderValueINR = 249,
       maxDiscountCapINR = 100,
+      commissionPct = 24,
+      riderCostINR = 32,
+      deliveryFeeINR = 40,
     } = req.body;
 
     const matchStage = segment && segment !== 'All' ? { userSegment: segment } : {};
@@ -151,7 +154,7 @@ exports.simulatePromoPolicy = async (req, res) => {
     let totalGMV = 0;
     let totalPromoBurn = 0;
     let totalNetProfit = 0;
-    const riderCostPerOrder = 32;
+    const riderCostPerOrder = Number(riderCostINR);
 
     for (const s of sessions) {
       const eligible = s.cartValueINR >= Number(minOrderValueINR);
@@ -161,7 +164,7 @@ exports.simulatePromoPolicy = async (req, res) => {
         if (promoType === 'FLAT_OFF') {
           effectiveDiscount = Math.min(Number(discountValueINR), s.cartValueINR * 0.6);
         } else if (promoType === 'FREE_DELIVERY') {
-          effectiveDiscount = s.deliveryFeeINR || 40;
+          effectiveDiscount = s.deliveryFeeINR || Number(deliveryFeeINR);
         } else if (promoType === 'PERCENT_CAP') {
           effectiveDiscount = Math.min((s.cartValueINR * Number(discountValueINR)) / 100, Number(maxDiscountCapINR));
         }
@@ -183,8 +186,8 @@ exports.simulatePromoPolicy = async (req, res) => {
 
       if (converts) {
         simulatedConverted++;
-        const commission = (s.cartValueINR * (s.platformTakeRatePct || 24)) / 100;
-        const deliveryCollected = promoType === 'FREE_DELIVERY' && eligible ? 0 : (s.deliveryFeeINR || 40);
+        const commission = (s.cartValueINR * Number(commissionPct)) / 100;
+        const deliveryCollected = promoType === 'FREE_DELIVERY' && eligible ? 0 : (s.deliveryFeeINR || Number(deliveryFeeINR));
         const orderNetProfit = commission + deliveryCollected - riderCostPerOrder - effectiveDiscount;
 
         totalGMV += s.cartValueINR;
@@ -240,6 +243,40 @@ exports.listOrders = async (req, res) => {
       .limit(limit)
       .lean();
     res.json({ orders, page: current, limit, total, totalPages });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+exports.getCharts = async (req, res) => {
+  try {
+    const { segment } = req.query;
+    const match = segment && segment !== 'All' ? { userSegment: String(segment) } : {};
+    const [data] = await CartSession.aggregate([
+      { $match: match },
+      {
+        $facet: {
+          hours: [{ $group: { _id: '$orderHour', value: { $sum: 1 } } }, { $sort: { _id: 1 } }],
+          areas: [{ $group: { _id: '$zone', value: { $avg: '$discountBurnINR' } } }, { $sort: { value: -1 } }],
+          items: [
+            { $project: { item: { $split: ['$cuisine', ', '] } } },
+            { $unwind: '$item' },
+            // "2 x Margherita" -> quantity 2, name "Margherita"
+            { $project: { parts: { $split: ['$item', ' x '] } } },
+            {
+              $group: {
+                _id: { $arrayElemAt: ['$parts', 1] },
+                value: { $sum: { $convert: { input: { $arrayElemAt: ['$parts', 0] }, to: 'int', onError: 1, onNull: 1 } } },
+              },
+            },
+            { $match: { _id: { $ne: null } } },
+            { $sort: { value: -1 } },
+            { $limit: 10 },
+          ],
+        },
+      },
+    ]);
+    res.json(data);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
